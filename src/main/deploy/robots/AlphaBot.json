@@ -97,8 +97,8 @@
       "drive_id": 1,
       "steer_id": 2,
       "encoder_id": 0,
-      "x_position": 7.5,
-      "y_position": 7.5,
+      "x_position": 11.25,
+      "y_position": 10.25,
       "invert_drive": false,
       "module_type": "MK4I",
       "module_gearing": "L2+"
@@ -107,8 +107,8 @@
       "drive_id": 3,
       "steer_id": 4,
       "encoder_id": 1,
-      "x_position": 7.5,
-      "y_position": -7.5,
+      "x_position": 11.25,
+      "y_position": -10.25,
       "invert_drive": false,
       "module_type": "MK4I",
       "module_gearing": "L2+"
@@ -117,8 +117,8 @@
       "drive_id": 5,
       "steer_id": 6,
       "encoder_id": 2,
-      "x_position": -7.5,
-      "y_position": 7.5,
+      "x_position": -11.25,
+      "y_position": 10.25,
       "invert_drive": false,
       "module_type": "MK4I",
       "module_gearing": "L2+"
@@ -127,8 +127,8 @@
       "drive_id": 7,
       "steer_id": 8,
       "encoder_id": 3,
-      "x_position": -7.5,
-      "y_position": -7.5,
+      "x_position": -11.25,
+      "y_position": -10.25,
       "invert_drive": false,
       "module_type": "MK4I",
       "module_gearing": "L2+"
