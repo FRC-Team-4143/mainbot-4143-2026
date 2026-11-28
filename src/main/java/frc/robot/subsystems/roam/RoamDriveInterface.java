@@ -1,11 +1,14 @@
 package frc.robot.subsystems.roam;
 
+import au.grapplerobotics.ConfigurationFailedException;
+import au.grapplerobotics.LaserCan;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.networktables.DoubleSubscriber;
 import edu.wpi.first.networktables.IntegerSubscriber;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.wpilibj.RobotState;
 import edu.wpi.first.wpilibj.Timer;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.OI;
 import frc.robot.subsystems.swerve.SwerveConstants.SwerveStates;
 import frc.robot.subsystems.swerve.SwerveSubsystem;
@@ -37,6 +40,8 @@ public class RoamDriveInterface {
 
     private static RoamDriveInterface instance_ = null;
 
+    private LaserCan lc;
+
     public static RoamDriveInterface getInstance() {
         if (instance_ == null) {
             instance_ = new RoamDriveInterface();
@@ -65,11 +70,27 @@ public class RoamDriveInterface {
         vy_sub_ = nt.getDoubleTopic(TABLE_PATH + "cmd_vy").subscribe(0.0);
         omega_sub_ = nt.getDoubleTopic(TABLE_PATH + "cmd_omega").subscribe(0.0);
         seq_sub_ = nt.getIntegerTopic(TABLE_PATH + "cmd_seq").subscribe(0L);
+        lc = new LaserCan(0);
+        try {
+            lc.setRangingMode(LaserCan.RangingMode.LONG);
+            lc.setRegionOfInterest(new LaserCan.RegionOfInterest(8, 8, 16, 16));
+            lc.setTimingBudget(LaserCan.TimingBudget.TIMING_BUDGET_33MS);
+        } catch (ConfigurationFailedException e) {
+            System.out.println("Configuration failed! " + e);
+        }
     }
 
     /** Call once per robotPeriodic, regardless of robot mode. */
     public void periodic() {
+
         double now = Timer.getFPGATimestamp();
+        LaserCan.Measurement measurement = lc.getMeasurement();
+        if (measurement != null
+                && measurement.status == LaserCan.LASERCAN_STATUS_VALID_MEASUREMENT) {
+            SmartDashboard.putNumber("LaserCAN Distance", measurement.distance_mm);
+
+        } else {
+        }
         long seq = seq_sub_.get();
         if (seq != last_seq_seen_) {
             last_seq_seen_ = seq;
