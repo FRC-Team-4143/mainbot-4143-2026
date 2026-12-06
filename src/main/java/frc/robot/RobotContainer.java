@@ -336,11 +336,7 @@ public class RobotContainer extends MwSuperStateMachine<RobotStates, RobotConsta
     }
 
     private boolean isInHoldZone(Pose2d pose) {
-        boolean in_zone = false;
-        for (int i = 0; i < FieldRegions.HOLD_REGIONS.size(); i++) {
-            in_zone = (in_zone || FieldRegions.HOLD_REGIONS.get(i).contains(pose));
-        }
-        return in_zone;
+        return FieldRegions.HOLD_REGIONS.contains(pose);
     }
 
     // =============================================================================

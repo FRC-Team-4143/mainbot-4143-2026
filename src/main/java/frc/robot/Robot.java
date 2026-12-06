@@ -23,7 +23,6 @@ import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.RobotConstants.RobotStates;
 import frc.robot.autos.bt.AutoNodes;
 import frc.robot.lib2026.FieldConstants;
-import frc.robot.lib2026.FieldRegions;
 import frc.robot.lib2026.FieldTargets;
 import frc.robot.lib2026.HubMonitor;
 import frc.robot.subsystems.intake.IntakeConstants.IntakeStates;
@@ -111,7 +110,6 @@ public class Robot extends LoggedRobot {
                             alliance_ == Alliance.Blue
                                     ? OperatorPerspective.BLUE_ALLIANCE
                                     : OperatorPerspective.RED_ALLIANCE);
-            FieldRegions.flipRegions();
             LocalizationSubsystem.getInstance().setTagFocus(alliance_);
             HubMonitor.seedActiveAlliance(HubMonitor.ActiveAlliance.INVALID);
         }

@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "field": {
+    "lengthMeters": 16.541,
+    "widthMeters": 8.069,
+    "symmetry": "rotational",
+    "fieldId": "2026-rebuilt-welded"
+  },
+  "output": {
+    "packageName": "frc.robot.lib2026",
+    "className": "FieldRegions",
+    "javaProfile": "legacy",
+    "fieldOrigin": "blue-corner"
+  },
+  "regions": [
+    {
+      "id": "region-alliance-zone",
+      "name": "ALLIANCE_ZONE",
+      "allianceMode": "alliance-relative",
+      "description": "Our alliance zone, from our wall to the hub. Shots from here go at the hub.",
+      "shapes": [
+        {
+          "id": "shape-alliance-zone-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 1.9815,
+          "cy": 4.021,
+          "width": 3.963,
+          "height": 8.042,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-left-pass-region",
+      "name": "LEFT_PASS_REGION",
+      "allianceMode": "alliance-relative",
+      "description": "The left half of the field past our hub. From here the shooter aims at the left pass target.",
+      "shapes": [
+        {
+          "id": "shape-left-pass-region-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 10.833,
+          "cy": 6.0315,
+          "width": 11.36,
+          "height": 4.021,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-right-pass-region",
+      "name": "RIGHT_PASS_REGION",
+      "allianceMode": "alliance-relative",
+      "description": "The right half of the field past our hub. From here the shooter aims at the right pass target.",
+      "shapes": [
+        {
+          "id": "shape-right-pass-region-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 10.833,
+          "cy": 2.0105,
+          "width": 11.36,
+          "height": 4.021,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-hub-region",
+      "name": "HUB_REGION",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-hub-region-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 4.626,
+          "cy": 4.025,
+          "width": 1.19,
+          "height": 1.19,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-opp-hub-region",
+      "name": "OPP_HUB_REGION",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-opp-hub-region-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 11.98,
+          "cy": 4.025,
+          "width": 1.25,
+          "height": 1.19,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-tower-region",
+      "name": "TOWER_REGION",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-tower-region-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 0.5775,
+          "cy": 3.745484,
+          "width": 1.155,
+          "height": 1.1938,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-opp-tower-region",
+      "name": "OPP_TOWER_REGION",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-opp-tower-region-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 16.0035,
+          "cy": 4.320844,
+          "width": 1.075,
+          "height": 1.188312,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-depot-region",
+      "name": "DEPOT_REGION",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-depot-region-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 0.345,
+          "cy": 5.97,
+          "width": 0.69,
+          "height": 1.1,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-opp-depot-region",
+      "name": "OPP_DEPOT_REGION",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-opp-depot-region-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 16.196,
+          "cy": 2.104136,
+          "width": 0.69,
+          "height": 1.0668,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-hold-zone",
+      "name": "HOLD_ZONE",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-hold-zone-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 4.618297,
+          "cy": 4.035,
+          "width": 1.205406,
+          "height": 8.07,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-neutral-zone",
+      "name": "NEUTRAL_ZONE",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-neutral-zone-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 8.260494,
+          "cy": 4.035,
+          "width": 7.2698,
+          "height": 8.07,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-opp-hold-zone",
+      "name": "OPP_HOLD_ZONE",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-opp-hold-zone-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 11.98,
+          "cy": 4.035,
+          "width": 1.25,
+          "height": 8.07,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-opp-alliance-zone",
+      "name": "OPP_ALLIANCE_ZONE",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-opp-alliance-zone-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 14.5285,
+          "cy": 4.035,
+          "width": 4.025,
+          "height": 8.07,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-opp-alliance-hold-zone",
+      "name": "OPP_ALLIANCE_HOLD_ZONE",
+      "allianceMode": "alliance-relative",
+      "shapes": [
+        {
+          "id": "shape-opp-alliance-hold-zone-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 14.421,
+          "cy": 4.025,
+          "width": 4.24,
+          "height": 1.19,
+          "rotationDeg": 0
+        }
+      ]
+    },
+    {
+      "id": "region-outpost-region",
+      "name": "OUTPOST_REGION",
+      "allianceMode": "alliance-relative",
+      "description": "Our outpost corner. It reaches 0.5 m behind the alliance wall.",
+      "shapes": [
+        {
+          "id": "shape-outpost-region-1",
+          "mode": "add",
+          "kind": "rect",
+          "cx": 0.004,
+          "cy": 0.632968,
+          "width": 1.008,
+          "height": 1.265936,
+          "rotationDeg": 0
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "group-hold-regions",
+      "name": "HOLD_REGIONS",
+      "regionIds": [
+        "region-hold-zone",
+        "region-opp-hold-zone",
+        "region-opp-alliance-hold-zone"
+      ],
+      "description": "Where the robot holds its fuel instead of shooting."
+    }
+  ],
+  "generatedHash": "fb8f8c38869c64ebb33dfcd39f53b7622ef03c5574a0fb519ffe0c526e79a5f8",
+  "generatedDocs": [
+    "docs/regions/all.png",
+    "docs/regions/ALLIANCE_ZONE.png",
+    "docs/regions/LEFT_PASS_REGION.png",
+    "docs/regions/RIGHT_PASS_REGION.png",
+    "docs/regions/HUB_REGION.png",
+    "docs/regions/OPP_HUB_REGION.png",
+    "docs/regions/TOWER_REGION.png",
+    "docs/regions/OPP_TOWER_REGION.png",
+    "docs/regions/DEPOT_REGION.png",
+    "docs/regions/OPP_DEPOT_REGION.png",
+    "docs/regions/HOLD_ZONE.png",
+    "docs/regions/NEUTRAL_ZONE.png",
+    "docs/regions/OPP_HOLD_ZONE.png",
+    "docs/regions/OPP_ALLIANCE_ZONE.png",
+    "docs/regions/OPP_ALLIANCE_HOLD_ZONE.png",
+    "docs/regions/OUTPOST_REGION.png",
+    "docs/regions/HOLD_REGIONS.png",
+    "docs/regions/README.md"
+  ]
+}

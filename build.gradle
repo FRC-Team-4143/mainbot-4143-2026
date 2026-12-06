@@ -16,7 +16,7 @@ def ROBOT_MAIN_CLASS = "frc.robot.Main"
 spotless {
     java {
         target 'src/**/*.java'
-        targetExclude 'src/main/java/frc/robot/autos/ChoreoTraj.java', 'src/main/java/frc/robot/autos/ChoreoVars.java'
+        targetExclude 'src/main/java/frc/robot/autos/ChoreoTraj.java', 'src/main/java/frc/robot/autos/ChoreoVars.java', 'src/main/java/frc/robot/lib2026/FieldRegions.java'
         googleJavaFormat('1.23.0').aosp().reflowLongStrings()
         removeUnusedImports()
         trimTrailingWhitespace()
@@ -126,7 +126,7 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     // Substituted with a live build of ../MW-Lib when local mode is on (see settings.gradle,
     // -PmwlibLocal). Otherwise resolved from the published JitPack artifact.
-    implementation 'com.github.FRC-Team-4143.MW-Lib:mw-lib-java:27.1.0'
+    implementation 'com.github.FRC-Team-4143.MW-Lib:mw-lib-java:27.2.1'
     // Needed by MW-Lib's behavior-tree live debug server (com.marswars.bt.debug.BtLiveServer)
     implementation 'org.java-websocket:Java-WebSocket:1.6.0'
 }
