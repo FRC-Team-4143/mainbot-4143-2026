@@ -17,8 +17,7 @@ import java.util.List;
 public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> {
     private static IntakeSubsystem instance_ = null;
 
-    private RollerMech roller_0_;
-    private RollerMech roller_1_;
+    private RollerMech roller_;
     private ArmMech pivot_;
     private Timer timer = new Timer();
     private Debouncer homeDebouncer =
@@ -37,17 +36,11 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
     // Constructor
     public IntakeSubsystem() {
         super(IntakeStates.STORE, new IntakeConstants());
-        roller_0_ =
+        roller_ =
                 new RollerMech(
                         getSubsystemKey(),
                         "Roller0",
-                        List.of(CONSTANTS.ROLLER_MOTOR_CONFIG),
-                        CONSTANTS.ROLLER_GEAR_RATIO);
-        roller_1_ =
-                new RollerMech(
-                        getSubsystemKey(),
-                        "Roller1",
-                        List.of(CONSTANTS.ROLLER_FOLLOWER_MOTOR_CONFIG),
+                        List.of(CONSTANTS.ROLLER_MOTOR_CONFIG,CONSTANTS.ROLLER_FOLLOWER_MOTOR_CONFIG),
                         CONSTANTS.ROLLER_GEAR_RATIO);
 
         pivot_ =
@@ -90,7 +83,7 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
     // getIos
     @Override
     public List<SubsystemIoBase> getIos() {
-        return Arrays.asList(roller_0_, roller_1_, pivot_);
+        return Arrays.asList(roller_, pivot_);
     }
 
     // handleStateTransition
@@ -173,54 +166,45 @@ public class IntakeSubsystem extends MwSubsystem<IntakeStates, IntakeConstants> 
 
         switch (system_state_) {
             case STORE:
-                roller_0_.setTargetDutyCycle(0.1);
-                roller_1_.setTargetDutyCycle(0.1);
+                roller_.setTargetDutyCycle(0.1);
                 pivot_.setTargetPosition(CONSTANTS.PIVOT_STORE_POSITION);
                 break;
             case DEPLOYED:
-                roller_0_.setTargetDutyCycle(0.0);
-                roller_1_.setTargetDutyCycle(0.0);
+                roller_.setTargetDutyCycle(0.0);
                 pivot_.setTargetPosition(CONSTANTS.PIVOT_DEPLOY_POSITION);
                 break;
             case INTAKE:
-                roller_0_.setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
-                roller_1_.setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
+                roller_.setTargetDutyCycle(CONSTANTS.INTAKE_DUTY_CYCLE);
                 pivot_.setTargetPosition(CONSTANTS.PIVOT_DEPLOY_POSITION);
                 break;
             case OUTTAKE:
-                roller_0_.setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
-                roller_1_.setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
+                roller_.setTargetDutyCycle(-CONSTANTS.INTAKE_DUTY_CYCLE);
                 pivot_.setTargetDutyCycle(0.0);
                 break;
             case PIVOT_HOMING:
                 // Drive the pivot slowly outward until the motor current indicates a
                 // stall/contact
-                roller_0_.setTargetDutyCycle(0.0);
-                roller_1_.setTargetDutyCycle(0.0);
+                roller_.setTargetDutyCycle(0.0);
                 pivot_.setTargetDutyCycle(CONSTANTS.PIVOT_HOMING_DUTY_CYCLE);
                 break;
             case SQUEEZE:
                 timer.stop();
-                roller_0_.setTargetDutyCycle(0.0);
-                roller_1_.setTargetDutyCycle(0.0);
+                roller_.setTargetDutyCycle(0.0);
                 pivot_.setTargetCurrentWithFF(CONSTANTS.PIVOT_SQUEEZE_CURRENT, feedforward);
                 break;
             case SQUEEZE_WAIT:
-                roller_0_.setTargetDutyCycle(0.0);
-                roller_1_.setTargetDutyCycle(0.0);
+                roller_.setTargetDutyCycle(0.0);
                 pivot_.setTargetDutyCycle(0);
                 break;
             case SQUEEZE_HOLD:
                 pivot_.setTargetPosition(CONSTANTS.PIVOT_SQUEEZE_HOLD_POSITION);
-                roller_0_.setTargetDutyCycle(0.15);
-                roller_1_.setTargetDutyCycle(0.15);
+                roller_.setTargetDutyCycle(0.15);
                 break;
             case TUNING:
                 break;
             default:
             case IDLE:
-                roller_0_.setTargetDutyCycle(0.0);
-                roller_1_.setTargetDutyCycle(0.0);
+                roller_.setTargetDutyCycle(0.0);
                 pivot_.setTargetDutyCycle(0.0);
                 break;
         }

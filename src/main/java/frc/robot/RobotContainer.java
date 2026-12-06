@@ -87,9 +87,9 @@ public class RobotContainer extends MwSuperStateMachine<RobotStates, RobotConsta
     public RobotContainer() {
         super(RobotStates.IDLE, new RobotConstants(), BuildConstants.class);
         // !!!!!! ALL SUBSYSTEMS MUST BE REGISTERED HERE TO RUN !!!!!!!
-        registerSubsystem(swerve_);
-        registerSubsystem(localization_);
-        registerSubsystem(shooter_);
+        // registerSubsystem(swerve_);
+        // registerSubsystem(localization_);
+        // registerSubsystem(shooter_);
         registerSubsystem(intake_);
 
         // Only enable the simulation subsystem if we are in simulation (not replay)
