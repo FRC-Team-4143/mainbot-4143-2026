@@ -90,7 +90,7 @@ public class RoamDriveInterface {
             SmartDashboard.putNumber("LaserCAN Status", -1);
         } else{
             SmartDashboard.putNumber("LaserCAN Status", measurement.status);
-            if(measurement.status == LaserCAN.LASERCAN_STATUS_VALID_MEASUREMENT){
+            if(measurement.status == LaserCan.LASERCAN_STATUS_VALID_MEASUREMENT){
                 SmartDashboard.putNumber("LaserCAN Distance", measurement.distance_mm);
             } else{
                 SmartDashboard.putNumber("LaserCAN Distance", -1);
