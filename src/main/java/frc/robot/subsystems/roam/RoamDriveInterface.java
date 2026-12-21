@@ -85,11 +85,16 @@ public class RoamDriveInterface {
 
         double now = Timer.getFPGATimestamp();
         LaserCan.Measurement measurement = lc.getMeasurement();
-        if (measurement != null
-                && measurement.status == LaserCan.LASERCAN_STATUS_VALID_MEASUREMENT) {
-            SmartDashboard.putNumber("LaserCAN Distance", measurement.distance_mm);
-
-        } else {
+        if(measurement == null){
+            SmartDashboard.putNumber("LaserCAN Distance", -1);
+            SmartDashboard.putNumber("LaserCAN Status", -1);
+        } else{
+            SmartDashboard.putNumber("LaserCAN Status", measurement.status);
+            if(measurement.status == LaserCAN.LASERCAN_STATUS_VALID_MEASUREMENT){
+                SmartDashboard.putNumber("LaserCAN Distance", measurement.distance_mm);
+            } else{
+                SmartDashboard.putNumber("LaserCAN Distance", -1);
+            }
         }
         long seq = seq_sub_.get();
         if (seq != last_seq_seen_) {
