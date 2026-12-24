@@ -1,0 +1,15 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Check BT autos",
+      "type": "shell",
+      "command": "./gradlew checkAutos",
+      "windows": {
+        "command": ".\\gradlew.bat checkAutos"
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -63,19 +63,29 @@ class BtAutosParseTest {
     void everyXmlAutoLoadsAndItsTrajectoriesExist() {
         BehaviorTreeFactory factory = factory();
         List<Path> files = allAutos();
-        assertEquals(12, files.size());
+        assertEquals(12, files.size(), "number of autos; update this test if you added one");
+        // Report every broken auto in one run, not just the first
+        List<String> problems = new ArrayList<>();
         for (Path file : files) {
-            TreeSpec spec = BtXmlParser.parse(file);
-            String stem = file.getFileName().toString().replace(".xml", "");
-            assertEquals(stem, spec.mainTreeId(), file + ": main tree ID should match file name");
-            BehaviorTree tree = factory.createTreeFromFile(file);
-            assertFalse(tree.getNodes().isEmpty());
-            for (String traj : factory.literalPortValues(spec, PortType.TRAJECTORY)) {
-                assertTrue(
-                        Files.exists(CHOREO.resolve(traj + ".traj")),
-                        file.getFileName() + " references missing trajectory " + traj);
+            try {
+                TreeSpec spec = BtXmlParser.parse(file);
+                String stem = file.getFileName().toString().replace(".xml", "");
+                if (!stem.equals(spec.mainTreeId())) {
+                    problems.add(
+                            file + ": main tree ID " + spec.mainTreeId() + " should be " + stem);
+                }
+                BehaviorTree tree = factory.createTreeFromFile(file);
+                assertFalse(tree.getNodes().isEmpty(), file + " has no nodes");
+                for (String traj : factory.literalPortValues(spec, PortType.TRAJECTORY)) {
+                    if (!Files.exists(CHOREO.resolve(traj + ".traj"))) {
+                        problems.add(file + ": references missing trajectory " + traj);
+                    }
+                }
+            } catch (RuntimeException e) {
+                problems.add(file + ": " + e.getMessage());
             }
         }
+        assertTrue(problems.isEmpty(), "Broken autos:\n  " + String.join("\n  ", problems));
     }
 
     @Test
@@ -120,9 +130,9 @@ class BtAutosParseTest {
             Files.writeString(file, generated);
         }
         assertTrue(Files.exists(file), "missing " + file + "; run ./gradlew test -PupdateNodeSpec");
-        assertEquals(
-                generated,
-                Files.readString(file),
+        // Not assertEquals: its message would print the whole file twice
+        assertTrue(
+                generated.equals(Files.readString(file)),
                 file + " is out of date; run ./gradlew test -PupdateNodeSpec");
 
         // MW-Lib's generated node spec comes first, unchanged; the robot's nodes are appended.

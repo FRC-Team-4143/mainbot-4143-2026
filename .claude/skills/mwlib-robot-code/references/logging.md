@@ -40,7 +40,6 @@ readiness booleans, computed poses).
 
 Keys:
 - `getSubsystemKey()` → `Subsystem/<Name>/…` — AdvantageKit outputs (the normal one to use).
-- `getNtKey()` → `Robot/Subsystem/<Name>/…` — NetworkTables-facing values.
 - `getLoggingKey()` (inside a mechanism) → the mechanism's own prefix.
 - Group related values with compound keys (`"Choreo/…"`, `"LaunchCalculator/Hood/…"`).
 
