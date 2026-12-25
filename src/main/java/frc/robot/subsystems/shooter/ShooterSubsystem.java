@@ -512,8 +512,9 @@ public class ShooterSubsystem extends MwSubsystem<ShooterStates, ShooterConstant
      * @return the launch velocity in meters per second, or 0.0 if no valid solution
      */
     public double getLaunchVelocity() {
-        // angular speed * radius * eff_factor
-        return filtered_flywheel_velocity_ * CONSTANTS.FLYWHEEL_WHEEL_RADIUS_METERS * 0.5;
+        // angular speed * radius * eff_factor. 0.88 matches the landing spots and flight times in
+        // our measured shot table; only the simulation uses this.
+        return filtered_flywheel_velocity_ * CONSTANTS.FLYWHEEL_WHEEL_RADIUS_METERS * 0.88;
     }
 
     /**
