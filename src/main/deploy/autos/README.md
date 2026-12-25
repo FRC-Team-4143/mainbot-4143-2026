@@ -68,7 +68,7 @@ Rules for every file:
    `main_tree_to_execute` and the `<BehaviorTree ID>`.
 3. Edit the steps. Every path named in a `trajectory="..."` is loaded and flipped for the
    alliance automatically.
-4. Run `./gradlew test`. It loads every auto and fails on typos, unknown nodes, bad port values,
+4. Run `./gradlew checkAutos` (or the **Check BT autos** VS Code task). It loads every auto and fails on typos, unknown nodes, bad port values,
    or paths missing from `deploy/choreo`.
 
 ## Nodes
@@ -174,7 +174,7 @@ auto's tree in `<TreeNodesModel>`, then read it with `{name}`:
 
 ## Testing and debugging
 
-- **`./gradlew test`** loads every auto, including `unlisted/` and the `common.xml` subtrees, with the robot's real node set.
+- **`./gradlew checkAutos`** loads every auto, including `unlisted/` and the `common.xml` subtrees, with the robot's real node set.
   It checks every trajectory file exists, that the chooser lists exactly the expected autos, and
   that `nodes.xml` is up to date.
 - **Broken files still show up.** An auto that fails to load still appears in the chooser. It

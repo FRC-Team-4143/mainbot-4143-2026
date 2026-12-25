@@ -78,10 +78,8 @@ public class ShooterConstants extends MwConstants {
     // Physical properties
     public final double FLYWHEEL_GEAR_RATIO = 32.0 / 24.0;
     public final double FLYWHEEL_WHEEL_RADIUS_METERS = Units.inchesToMeters(2);
-    public final double FLYWHEEL_INERTIA =
-            (21.394 * 0.00029264)
-                    + (0.812 * 2); // kg m^2, approximate, 0.00029264 is the conversion factor from
-    // lb in² to kg m²
+    // kg m^2, approximate. Both terms are in lb in²; 0.00029264 converts lb in² to kg m²
+    public final double FLYWHEEL_INERTIA = (21.394 + 0.812 * 2) * 0.00029264;
     public final double FLYWHEEL_EFF_FACTOR = 2.2;
 
     // Control gains

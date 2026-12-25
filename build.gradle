@@ -16,7 +16,7 @@ def ROBOT_MAIN_CLASS = "frc.robot.Main"
 spotless {
     java {
         target 'src/**/*.java'
-        targetExclude 'src/main/java/frc/robot/autos/ChoreoTraj.java', 'src/main/java/frc/robot/autos/ChoreoVars.java', 'src/main/java/frc/robot/lib2026/FieldRegions.java'
+        targetExclude 'src/main/java/frc/robot/BuildConstants.java', 'src/main/java/frc/robot/autos/ChoreoTraj.java', 'src/main/java/frc/robot/autos/ChoreoVars.java', 'src/main/java/frc/robot/lib2026/FieldRegions.java'
         googleJavaFormat('1.23.0').aosp().reflowLongStrings()
         removeUnusedImports()
         trimTrailingWhitespace()
@@ -131,17 +131,38 @@ dependencies {
     implementation 'org.java-websocket:Java-WebSocket:1.6.0'
 }
 
-test {
+tasks.withType(Test).configureEach {
     useJUnitPlatform()
     // BtAutosParseTest: `./gradlew test -PupdateNodeSpec` rewrites src/main/deploy/autos/nodes.xml
     systemProperty 'bt.updateNodeSpec', project.hasProperty('updateNodeSpec') ? 'true' : 'false'
     systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
 }
 
+// `./gradlew checkAutos`: fails with the reason if a behavior-tree auto won't load on the robot
+task checkAutos(type: Test) {
+    group = 'verification'
+    description = 'Checks the behavior-tree autos in src/main/deploy/autos'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    filter {
+        includeTestsMatching 'frc.robot.autos.bt.BtAutosParseTest'
+    }
+}
+
 // Simulation configuration (e.g. environment variables).
 def isReplay = System.getenv("AKIT_LOG_PATH") != null
 wpi.sim.addGui().defaultEnabled = !isReplay
 wpi.sim.addDriverstation().defaultEnabled = !isReplay
+
+// `AKIT_LOG_PATH=<log> ./gradlew replayWatch`: replays the log, opens the result in AdvantageScope,
+// and replays again every time a file under src changes. With no AKIT_LOG_PATH it uses the log
+// open in AdvantageScope.
+task(replayWatch, type: JavaExec) {
+    group = 'verification'
+    description = 'Re-runs AdvantageKit log replay whenever the source changes'
+    mainClass = "org.littletonrobotics.junction.ReplayWatch"
+    classpath = sourceSets.main.runtimeClasspath
+}
 
 // Setting up my Jar File. In this case, adding all libraries into the main jar ('fat jar')
 // in order to make them all available at runtime. Also adding the manifest so WPILib
@@ -163,6 +184,15 @@ jar {
 deployArtifact.jarTask = jar
 wpi.java.configureExecutableTasks(jar)
 wpi.java.configureTestTasks(test)
+wpi.java.configureTestTasks(checkAutos)
+
+// Print assertion messages, not just the exception class (after configureTestTasks, which sets its own)
+tasks.withType(Test).configureEach {
+    testLogging {
+        exceptionFormat = 'full'
+        showStackTraces = false
+    }
+}
 
 // Auto-format code after successful build
 build.finalizedBy spotlessApply
