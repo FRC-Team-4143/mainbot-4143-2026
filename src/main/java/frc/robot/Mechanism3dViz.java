@@ -22,9 +22,9 @@ public class Mechanism3dViz {
     private static final double INTAKE_STORE_POSITION = Units.degreesToRadians(95.0);
     private static final double INTAKE_RANGE = INTAKE_STORE_POSITION - INTAKE_HOME_POSITION;
 
-    // Moving parts of the Championship robot's model: pivot points in meters from the center of the
-    // robot on the floor, matching the model's config.json. In AdvantageScope, give the robot one
-    // component source, Mechanism3dViz/ChampsComponents. The poses above are for the older
+    // Moving parts of the Robot_2026_Championship model: pivot points in meters from the center of
+    // the robot on the floor, matching the model's config.json. In AdvantageScope, give the robot
+    // one component source, Mechanism3dViz/ChampsComponents. The poses above are for the older
     // Robot_2026_Mainbot model.
     private static final Translation3d CHAMPS_INTAKE_PIVOT =
             new Translation3d(0.2946, 0.3350, 0.1921);
